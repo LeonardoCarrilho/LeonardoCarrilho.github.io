@@ -56,7 +56,8 @@ h2 {
   font-size: clamp(1.9rem, 4.5vw, 3rem); line-height: 1.05; margin-bottom: 36px;
   padding-top: 20px; border-top: 2px solid var(--tinta);
 }
-.t-menores { margin-top: 96px; }
+.t-menores { margin-top: 96px; margin-bottom: 12px; }
+.sub-menores { color: var(--suave); max-width: 60ch; margin-bottom: 36px; }
 
 /* Aplicações completas */
 .grande { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 56px); padding: 40px 0 72px; align-items: start; }

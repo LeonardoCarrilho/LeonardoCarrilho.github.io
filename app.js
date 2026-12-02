@@ -6,10 +6,11 @@ const CONTATO = { email: "leofernandescarrilho@gmail.com", linkedin: "https://ww
 
 const grandes = [
   { repo: "loja-fullstack", nome: "Loja Full Stack", vivo: "https://loja-fullstack.vercel.app",
-    descricao: "Cadastro de produtos com front em React e API REST em Express sobre PostgreSQL. Consultas parametrizadas e testes da API.",
-    tec: "React, Express e PostgreSQL" },
+    descricao: "Produtos, estoque e pedidos em React, Express e PostgreSQL. Duas pessoas comprando o último item ao mesmo tempo não viram duas vendas: a baixa de estoque é atômica e fica numa transação com o pedido, e um teste num Postgres real comprova isso.",
+    tec: "React, Express, PostgreSQL e Docker" },
   { repo: "chatbot-ia", nome: "ChatBot com IA", vivo: "https://chatbot-ia-amber.vercel.app",
-    descricao: "Chat com histórico usando o Gemini. A chave fica só no servidor, com validação e limite de requisições.",
+    descricao: "Chat e triagem de atendimento com o Gemini. A IA classifica a mensagem do cliente em JSON validado; se ela falhar, nada se perde e o atendimento fica pendente. A qualidade é medida com 50 mensagens classificadas à mão.",
+    extra: ["https://chatbot-ia-amber.vercel.app/#triagem", "Abrir a triagem"],
     tec: "React, Node.js e Gemini" },
   { repo: "todolist-mongoose", nome: "TodoList", vivo: "https://todolist-mongoose.vercel.app",
     descricao: "Listas de tarefas criadas pela própria URL, com MongoDB e testes em banco em memória.",
@@ -40,6 +41,7 @@ document.querySelector("#grandes").innerHTML = grandes.map((p) => `
       <p>${p.descricao}</p>
       <div class="links">
         <a class="principal" href="${p.vivo}">Abrir o app</a>
+        ${p.extra ? `<a href="${p.extra[0]}">${p.extra[1]}</a>` : ""}
         <a href="${GH + p.repo}">Ver o código</a>
       </div>
     </div>
